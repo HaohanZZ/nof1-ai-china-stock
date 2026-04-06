@@ -1,0 +1,55 @@
+# 变更回归测试套件配置
+# 每次代码变更必须执行的测试
+
+name: "变更回归测试套件"
+description: "每次代码变更必须执行的测试"
+timeout_minutes: 30
+fail_action: "block_merge"  # 阻止合并
+
+tests:
+  # 单元测试
+  unit:
+    enabled: true
+    files:
+      - test_data_source.py
+      - test_indicators.py
+      - test_market_rules.py
+      - test_calendar.py
+      - test_risk_alert.py
+      - test_wecom.py
+    command: "pytest tests/ -v -m unit --timeout=300"
+
+  # 核心集成测试
+  integration:
+    enabled: true
+    tests:
+      - I-MOCK-01  # 数据→指标→预警流程
+      - I-MOCK-02  # 预警→推送链路
+      - I-MOCK-03  # 监控引擎完整周期
+    command: "pytest tests/ -v -m integration --timeout=600"
+
+  # 核心功能测试（真实数据）
+  functional_real:
+    enabled: true
+    tests:
+      - F-REAL-DS-01  # 主板股票真实行情
+      - F-REAL-DS-06  # 批量获取多只股票
+      - F-REAL-IN-01  # 计算真实股票EMA
+      - F-REAL-RA-01  # 主板跌停预警
+      - F-REAL-WC-01  # Webhook连通性
+    command: "pytest tests/functional/ -v -k 'critical' --timeout=900"
+    requires_real_api: true
+
+# CI配置
+ci:
+  trigger:
+    - push
+    - pull_request
+  branches:
+    - main
+    - develop
+
+# 失败处理
+on_failure:
+  - create_issue
+  - notify_team

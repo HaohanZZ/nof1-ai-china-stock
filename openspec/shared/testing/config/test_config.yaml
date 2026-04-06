@@ -1,0 +1,77 @@
+# 测试配置文件
+
+# 测试用股票代码
+test_stocks:
+  main: "600519"      # 贵州茅台 - 主板
+  gem: "300750"       # 宁德时代 - 创业板
+  star: "688001"      # 科创板
+  bank: "000001"      # 平安银行 - 主板
+  bse: "830799"       # 北交所
+
+# 测试用指数代码
+test_indices:
+  sh: "sh000001"      # 上证指数
+  sz: "sz399001"      # 深证成指
+  hs300: "sh000300"   # 沪深300
+  gem_index: "sz399006"  # 创业板指
+
+# 性能阈值
+performance_thresholds:
+  dashboard_load: 3.0      # Dashboard加载时间(秒)
+  quote_refresh: 2.0       # 行情刷新时间(秒)
+  chart_render: 2.0        # 图表渲染时间(秒)
+  settings_save: 1.0       # 设置保存时间(秒)
+  alert_push: 10.0         # 预警推送延迟(秒)
+
+# 涨跌停阈值配置
+limit_thresholds:
+  main_board:
+    up: 0.10
+    down: -0.10
+    alert: 0.09
+  gem:
+    up: 0.20
+    down: -0.20
+    alert: 0.18
+  star:
+    up: 0.20
+    down: -0.20
+    alert: 0.18
+  bse:
+    up: 0.30
+    down: -0.30
+    alert: 0.27
+  st:
+    up: 0.05
+    down: -0.05
+    alert: 0.045
+
+# 风险等级阈值
+risk_levels:
+  low: 0.30
+  medium: 0.60
+  high: 0.85
+
+# 交易时间配置
+trading_hours:
+  pre_market_start: "09:15"
+  pre_market_end: "09:25"
+  morning_start: "09:30"
+  morning_end: "11:30"
+  afternoon_start: "13:00"
+  afternoon_end: "15:00"
+  after_hours_start: "15:05"
+  after_hours_end: "15:30"
+
+# 企业微信测试配置
+wecom_test:
+  message_prefix: "[测试消息]"
+  allowed_hours: "09:00-21:00"
+
+# 回归测试配置
+regression:
+  on_change:
+    timeout_minutes: 30
+  weekly:
+    schedule: "0 2 * * 1"  # 每周一02:00
+    timeout_minutes: 120

@@ -1,0 +1,65 @@
+# 每周回归测试套件配置
+# 每周定期执行的完整测试
+
+name: "每周回归测试套件"
+description: "每周定期执行的完整测试"
+schedule: "0 2 * * 1"  # 每周一 02:00 (Cron表达式)
+timeout_minutes: 120
+fail_action: "report_only"  # 仅报告
+
+tests:
+  # 全部单元测试
+  unit:
+    enabled: true
+    files: all
+    command: "pytest tests/ -v -m unit --cov=src --cov-report=html --timeout=600"
+
+  # 全部集成测试
+  integration:
+    enabled: true
+    tests: all  # 10个用例
+    command: "pytest tests/ -v -m integration --timeout=900"
+
+  # 全部功能测试（真实数据）
+  functional_real:
+    enabled: true
+    tests: all  # 42个用例
+    command: "pytest tests/functional/ -v --timeout=1800"
+    requires_real_api: true
+
+  # 全部体验测试
+  experience:
+    enabled: true
+    tests: all  # 23个用例
+    command: "pytest tests/experience/ -v --timeout=1200"
+
+  # 全部端到端测试
+  e2e:
+    enabled: true
+    tests: all  # 8个用例
+    command: "pytest tests/e2e/ -v --timeout=1800"
+    requires_real_api: true
+
+# 报告配置
+reporting:
+  - type: html
+    output: "test-reports/{date}/coverage.html"
+  - type: junit
+    output: "test-reports/{date}/results.xml"
+  - type: summary
+    output: "test-reports/{date}/summary.md"
+
+# 通知配置
+notifications:
+  - channel: wecom
+    template: "weekly_regression_report"
+    recipients:
+      - team_group
+  - channel: email
+    recipients:
+      - dev_team@example.com
+
+# CI配置
+ci:
+  trigger: schedule
+  environment: testing

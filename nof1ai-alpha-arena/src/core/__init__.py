@@ -1,0 +1,1 @@
+# Core module - Base classes shared between crypto and A-stock
